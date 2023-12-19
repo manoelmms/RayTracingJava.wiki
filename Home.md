@@ -1,6 +1,6 @@
 # Introdução
 
-Desde os anos 80, O Path Tracing é uma técnica bastante conhecida na Computação Gráfica que possui como intuito simular o comportamento de um raio de luz em uma cena e seus objetos. Essa técnica possui como principal aplicação criar imagens ou animações extremamente realistas, mas sua execução é extremamente lenta, principalmente na época de sua concepção. Com o avanço do poder computacional, já nos anos 90 haviam aplicações capazes de reproduzir um algoritmo baseado em Path Tracing em computadores pessoais, como o _Bryce 3D_.
+Desde os anos 80, O Path Tracing é uma técnica bastante conhecida na Computação Gráfica que possui como intuito simular o comportamento de um raio de luz em uma cena e seus objetos. Essa técnica possui como principal aplicação criar imagens ou animações extremamente realistas, mas sua execução é extremamente lenta, principalmente na época de sua concepção. Com o avanço do poder computacional, já nos anos 90 havia aplicações capazes de reproduzir um algoritmo baseado em Path Tracing em computadores pessoais, como o _Bryce 3D_.
 
 <p align="center">
 <img width="700" alt="Captura de Tela 2023-12-18 às 22 18 35" src="https://github.com/manoelmms/RayTracingJava/assets/69607669/8b73edcf-c0f3-4bf2-9e70-3453baf0ceae">
