@@ -56,9 +56,79 @@ Para que o projeto funcione, precisamos de alguns objetos para renderizar, para 
 ### Esfera
 Para qualquer objeto, para desenhá-lo na imagem basta apenas um raio o acertar. Assim, devemos encontrar uma forma de calcular como o nosso raio intercepta uma esfera.
 
+Para explicar como um raio no path tracing intercepta uma esfera, primeiro, é útil entender a equação da esfera e o processo básico de interseção. A equação de uma esfera em um espaço tridimensional é dada por:
+
+
+$$(x - x_c)^2 + (y - y_c)^2 + (z - z_c)^2 = r^2$$
+
+
+onde $(x_c, y_c, z_c)$ são as coordenadas do centro da esfera e $r$ é o raio da esfera.
+
+A interseção entre um raio e uma esfera pode ser verificada substituindo as coordenadas do raio na equação da esfera. Um raio é geralmente definido como uma origem $(Ox, Oy, Oz)$ e uma direção normalizada $(Dx, Dy, Dz)$. Assim, a equação do raio pode ser expressa como:
+
+$$P(t) = (Ox + t \cdot Dx, Oy + t \cdot Dy, Oz + t \cdot Dz)$$
+
+
+Substituindo esta expressão na equação da esfera e resolvendo para $t$, você pode determinar os pontos de interseção, se existirem.
+
+Aqui está um passo a passo simplificado para calcular a interseção de um raio e uma esfera no contexto do path tracing:
+
+1. **Definir o Raio:** Tenha as coordenadas da origem $O$ e da direção normalizada $D$ do raio.
+
+2. **Equação da Esfera:** Utilize a equação da esfera para expressar a condição de interseção.
+
+3. **Substituir no Sistema de Equações:** Substitua as coordenadas do raio na equação da esfera e resolva para $t$.
+
+4. **Determinar a Interseção:** Se houver soluções válidas para $t$, você encontrou os pontos de interseção. Caso contrário, o raio não atinge a esfera.
+
+Em path tracing, o processo de interseção é repetido várias vezes para simular a trajetória da luz. Quando um raio atinge uma superfície (como uma esfera), as informações sobre a interseção (ponto de interseção, normal, material, etc.) são usadas para calcular a cor da superfície naquele ponto e determinar o próximo trajeto do raio (como reflexão, refração, etc.).
+
 ### Quadriláteros e Triângulos
 
+Para determinar a interseção de um raio com um quadrilátero ou triângulo no contexto do path tracing, o processo é semelhante ao explicado para esferas, porém é um pouco mais complicado devido as particularidades dessas formas geométricas em $R_3$
+
+#### Interseção com um Quadrilátero (Paralelogramo ou Retângulo):
+
+A equação de um quadrilátero definido por dois vetores, $A$ e $B$, representando dois lados adjacentes, é geralmente expressa como:
+
+
+$$P(u, v) = \text{Origem} + u \cdot A + v \cdot B$$
+
+
+onde $u$ e $v$ são coordenadas baricêntricas no espaço bidimensional.
+
+1. **Definir o Raio:** Tenha as coordenadas da origem $O$ e da direção normalizada $D$ do raio.
+
+2. **Interseção com o Quadrilátero:** Substitua as coordenadas do raio na equação do quadrilátero e resolva para $u$ e $v$. 
+
+3. **Determinar a Interseção:** Se $u$ e $v$ estiverem dentro dos limites do intervalo [0, 1], você encontrou a interseção. Caso contrário, o raio não atinge o quadrilátero.
+
+#### Interseção com um Triângulo:
+
+A equação de um triângulo definido por três vértices $A$, $B$, e $C$ é dada por:
+
+
+$$P(u, v) = (1 - u - v) \cdot A + u \cdot B + v \cdot C$$
+
+
+onde $u$ e $v$ são coordenadas baricêntricas no espaço bidimensional.
+
+1. **Definir o Raio:** Tenha as coordenadas da origem $O$ e da direção normalizada $D$ do raio.
+
+2. **Interseção com o Triângulo:** Substitua as coordenadas do raio na equação do triângulo e resolva para $u$ e $v$.
+
+3. **Determinar a Interseção:** Se $u$ e $v$ estiverem dentro dos limites do intervalo [0, 1] e sua soma não ultrapassar 1, você encontrou a interseção. Caso contrário, o raio não atinge o triângulo.
+
+### Medium (Fumaça)
+Um efeito legal de se ter é fumaça, para simular tal efeito é simples quando usamos técnicas probabilísticas. À medida que o raio atravessa o volume, ele pode se dispersar em qualquer ponto. Quanto mais denso o volume, maior a probabilidade disso ocorrer. A probabilidade de o raio se dispersar em uma pequena distância Δ𝐿 é dada por:
+
+$$probabilidade = \mathbf{C} \cdot \Delta \mathbf{L}$$
+
+onde 𝐶 é proporcional à densidade do volume. Ao resolver todas as equações diferenciais, obtemos uma distância, determinada por um número aleatório, onde ocorre a dispersão. Se essa distância estiver fora do volume, então não há "colisão". Para um volume constante, são necessárias apenas a densidade 𝐶 e a fronteira. Outro objeto, como uma esfera, pode ser usado para representar a fronteira.
+
 ## Materiais
+
+### Emissores de Luz 
 
 ## Texturas
 
@@ -67,25 +137,83 @@ Para qualquer objeto, para desenhá-lo na imagem basta apenas um raio o acertar.
 ## Modelos 3D
 
 ## Otimizações
-Com o algoritmo finalizado, é perceptível o quão lento é com cenários muito complexos. Assim, para termos um tempo razoável para renderizar, vamos atacar na maior lentidão: A checagem se um objeto foi realmente acertado por um raio.
+Com o algoritmo finalizado, é perceptível o quão lento é com cenários muito complexos. Assim, para termos um tempo razoável para renderizar, vamos atacar na maior lentidão: A checagem se um objeto foi realmente acertado por um raio. Para se ter um exemplo, leva-se 206.791s em 50spp com resolução 1280x720 para o cenário com esferas randômicas(scene 3) em Single-thread. Em paralelo fazemos em 46.492s nas mesmas configurações, agora com AABB e em paralelo fazemos em apenas 13.302s!
 
 ### AABB e BVH
-O algoritmo AABB 
+O algoritmo AABB, conhecido como Axis-Aligned Bounding Box, possui como ideia principal criar uma caixa que envolva completamente determinado objeto, caso um raio não acerte tal caixa também não acertará o objeto dentro da caixa. Dessa forma, com o AABB, podemos aplicar o método BVH, ou Bounding Volume Hierarchy, que  agrupa os objetos em volumes delimitadores (AABB) de maneira hierárquica. Isso irá criar uma árvore binária de um volume delimitador que contém seus filhos, ou seja, agrupamos caixas em outras caixas até sobrar apenas uma.
 
-### Multithreading
+<p align="center">
+<img width="700" alt="Captura de Tela 2023-12-18 às 23 51 15" src="https://github.com/manoelmms/RayTracingJava/assets/69607669/1c022760-e400-40e5-b3f1-82f5593672d6">
+</p>
+
+Durante um teste de colisão ou uma operação de Path Tracing, a BVH é percorrida de cima para baixo, e os nós que não intersectam com o raio ou a região em questão são descartados, reduzindo assim o número de cálculos necessários. Após implementar esse algoritmo, a renderização ficou aproximadamente 2x mais rápida, sendo muito eficiente em cenários complexos.
+
+<p align="center">
+<img width="700" alt="Captura de Tela 2023-12-18 às 23 51 15" src="https://github.com/manoelmms/RayTracingJava/assets/69607669/3191f025-c207-4535-8f3c-a79baf97281a">
+</p>
+
+### Parallel Computing e GPU
+Para agilizar as coisas, podemos usar vários núcleos de nosso processador em paralelo ao invés de apenas um núcleo. O modo como fazemos é paralelizar os raios e seus cálculos para cada pixel em uma linha e ordená-las ao montar a imagem, isso deixa o nosso código, em um computador com 8 núcleos, quase 4x mais rápido. Por esse motivo, GPUs são extremamente ágeis em Path Tracing e Ray Tracing do que CPUs, já que seu código pode ser paralelizado muito facilmente.
 
 # Resultados
 
-<p align="center">
+
 <img width="1280" alt="Captura de Tela 2023-12-18 às 23 47 05" src="https://github.com/manoelmms/RayTracingJava/assets/69607669/de48f00d-7525-4ff5-addc-9d62b06da5cd">
+
+
+***
+
 <img width="1280" alt="Captura de Tela 2023-12-18 às 23 47 05" src="https://github.com/manoelmms/RayTracingJava/assets/69607669/6c7eb4a7-1bb6-4931-9337-b1cdb67c25c2">
+
+***
+
 <img width="1280" alt="Captura de Tela 2023-12-18 às 23 47 05" src="https://github.com/manoelmms/RayTracingJava/assets/69607669/346b260c-521b-4e0e-95c1-83211f2f20db">
+
+***
+
+<p align="center">
 <img width="1080" alt="Captura de Tela 2023-12-18 às 23 47 05" src="https://github.com/manoelmms/RayTracingJava/assets/69607669/6e4704e1-683f-4f7c-9574-6cf191c3dad3">
+</p>
+
+***
+
 <img width="1280" alt="Captura de Tela 2023-12-18 às 23 47 05" src="https://github.com/manoelmms/RayTracingJava/assets/69607669/96de31d1-91ee-4e89-8b42-2c9b1b4f62ac">
+
+***
+
 <img width="1280" alt="Captura de Tela 2023-12-18 às 23 47 05" src="https://github.com/manoelmms/RayTracingJava/assets/69607669/dfa79317-97d9-4044-9082-cb6786ceb730">
+
+***
+
+<p align="center">
 <img width="1080" alt="Captura de Tela 2023-12-18 às 23 47 05" src="https://github.com/manoelmms/RayTracingJava/assets/69607669/e48f3c3e-d7c0-42d9-a100-06dd253cf8e2">
+</p>
+
+***
+
+<p align="center">
 <img width="1080" alt="Captura de Tela 2023-12-18 às 23 47 05" src="https://github.com/manoelmms/RayTracingJava/assets/69607669/1fa5a13f-4dbe-429a-960d-5000b4e6e44b">
 </p>
+
+***
+
+# O que melhorar?
+- Poderíamos aprimorar o algoritmo de Monte Carlo com Jittering (PDF)
+- Implementar um Path Tracing Bidirecional
+- Photon Mapping
+- Criar um editor de mundo
+- Implementar Modelos 3D de forma mais ampla
+- Mais materiais
+- Implementar em CUDA para renderizar em tempo real em GPU
+
+# Referências
+- https://www.scratchapixel.com
+- https://www.azurefromthetrenches.com/introductory-guide-to-aabb-tree-collision-detection/
+- https://graphics.pixar.com/library/PathTracedMovies/paper.pdf
+- https://raytracing.github.io
+- https://www.youtube.com/watch?v=frLwRLS_ZR0
+- https://www.youtube.com/watch?v=EGIwcPA1_34&t=589s
+
 
 
 
