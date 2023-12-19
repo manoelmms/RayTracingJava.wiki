@@ -274,7 +274,7 @@ Para agilizar as coisas, podemos usar vários núcleos de nosso processador em p
 
 # Referências e Leituras recomendadas
 
-1. **Ray Tracing in One Weekend.** Disponível em: <https://raytracing.github.io>. Acesso em: [19/12/2023].
+1. **Ray Tracing in One Weekend.** Disponível em: <https://raytracing.github.io>. Acesso em: [19/12/2023]. (Para mais detalhes de implementação, veja isto)
 
 2. **Scratchapixel.** Disponível em: <https://www.scratchapixel.com>. Acesso em: [19/12/2023].
 
@@ -282,7 +282,7 @@ Para agilizar as coisas, podemos usar vários núcleos de nosso processador em p
 
 4. **Pixar.** Path Traced Movies. Disponível em: <https://graphics.pixar.com/library/PathTracedMovies/paper.pdf>. Acesso em: [19/12/2023].
 
-5. **Physically Based Rendering: From Theory to Implementation.** Disponível em: <https://www.pbrt.org>. Acesso em: [19/12/2023]. (Ideal para aprender Computação Gráfica).
+5. **Physically Based Rendering: From Theory to Implementation.** Disponível em: <https://www.pbrt.org>. Acesso em: [19/12/2023]. (Ideal para aprender Computação Gráfica, muito mais completo que o Ray Tracing in One Weekend).
 
 6. **YouTube - Walt Disney Animation Studios.** Disney's Practical Guide to Path Tracing. Disponível em: <https://www.youtube.com/watch?v=frLwRLS_ZR0>. Acesso em: [19/12/2023].
 
