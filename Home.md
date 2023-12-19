@@ -131,14 +131,76 @@ onde 𝐶 é proporcional à densidade do volume. Ao resolver todas as equaçõe
 </p>
 
 ## Materiais
+Agora que possuímos os objetos, agora falta implementar como eles se interagem com o raio. Assim como na vida real, existem vários tipos de materiais que possuem propriedades luminosas diferentes - como um vidro, espelho, metal - que iremos simular, dentre eles:
+
+### Lambertiano
+Apesar de seu nome estranho, ele é um tipo de material que é bem conhecido: o Fosco. Como não possui nenhuma propriedade de reflexão especial, ele é bastante fácil de implementar, após um raio atingir um objeto com esse material, basta escolher randomicamente um vetor para ser a direção do raio de "saída" seguindo uma distribuição Lambertiana. Contudo, devemos verificar se esse vetor está direcionado na superfície externa.
+
+A distribuição lambertiana para a escolha do vetor é simples, deve-se escolher apenas um ponto em uma esfera que tem centro o ponto $P$ que o raio colidiu no objeto mais a normal $N$ neste ponto, assim temos um vetor do ponto escolhido randomicamente que parte de $P$.
+
+<p align="center">
+<img width="300" alt="Captura de Tela 2023-12-18 às 23 51 15" src="https://github.com/manoelmms/RayTracingJava/assets/69607669/676ff763-0d11-4e82-b134-4c1617c249ae">
+</p>
+
+### Metal
+O metal tem uma propriedade luminosa que devemos implementar: a reflexão. Para isso, usamos o nosso conhecimento de física:
+
+<p align="center">
+<img width="300" alt="Captura de Tela 2023-12-18 às 23 51 15" src="https://github.com/manoelmms/RayTracingJava/assets/69607669/6795e7d0-7a2b-4828-aea4-8ca31a808d2d">
+</p>
+
+Logo a fórmula para calcular a reflexão será $v - (2* (v\cdot n) *n)$. Porém temos que simular o caso do metal "fosco", que chamamos de _fuzziness_. Para solucionar isso, vamos criar outra esfera com o centro na ponta do vetor que calculamos anteriormente e faremos o mesmo procedimento do material lambertiano.
+
+<p align="center">
+<img width="300" alt="Captura de Tela 2023-12-18 às 23 51 15" src="https://github.com/manoelmms/RayTracingJava/assets/69607669/88cea7d5-8833-403f-9a43-a81b21e64afb">
+</p>
+
+### Dielétricos
+Materiais dielétricos possuem esse nome pois não conduzem eletricidade - como por exemplo o vidro, diamante e água. Tais materiais possuem outra propriedade luminosa que devemos simular: a Refração. Assim, usaremos a Lei de Snell e a Aproximação de Schlick, para vidros.
 
 ### Emissores de Luz 
+É um material especial que força a criação de raios de luz, como lâmpadas.
 
 ## Texturas
+Além do Material também devemos adicionar texturas neles, no caso mais simples essa textura pode ser apenas uma cor sólida, mas podemos implementar padrões(como xadrez), imagens e ruídos como textura.
 
 ### Ruído de Perlin
+A função de ruído de Perlin é um método usado em computação gráfica para gerar padrões de ruído coerentes e suaves. Ela foi desenvolvida por Ken Perlin e é amplamente usada para criar efeitos realistas em texturas, terrenos, entre outros.
+
+A função cria um padrão de ruído suave que varia de maneira natural. Isso é alcançado gerando valores pseudoaleatórios em uma grade regular e, em seguida, interpolando suavemente entre esses pontos. Cada ponto na grade tem associado a ele um vetor de gradiente, que guia a interpolação entre os pontos.
+
+Os vetores de gradiente são obtidos através de uma tabela preenchida com números aleatórios. Cada ponto da grade tem um vetor de gradiente associado a ele, e os quatro bits de menor ordem do valor da tabela determinam qual dos 16 vetores de gradiente está associado a esse ponto.
+
+<p align="center">
+<img width="300" alt="Captura de Tela 2023-12-18 às 23 51 15" src="https://github.com/manoelmms/RayTracingJava/assets/69607669/1b331155-683a-44b6-a7ba-8e6f2569b99f">
+</p>
+
+Finalmente, os valores interpolados ponderados trilinearmente são calculados para obter o valor final da função de ruído de Perlin. Essa função pode ser usada para modular diferentes propriedades, como a cor difusa de uma superfície, criando variações naturais e detalhes interessantes como um efeito de mármore.
+
+<p align="center">
+<img width="500" alt="Captura de Tela 2023-12-18 às 23 51 15" src="https://github.com/manoelmms/RayTracingJava/assets/69607669/1b834d19-20de-497f-99de-b0a80458c3fb">
+</p>
+
+Assim usamos a função de ruído de Perlin para oferecer uma maneira eficiente de gerar padrões de ruído realistas e suaves. 
 
 ## Modelos 3D
+Por fim, para carregar e renderizar modelos 3D usaremos um formato bem simples, o OBJ - que já está obsoleto - para sabermos a posição dos triângulos e faces em um espaço tridimensional.
+
+### OBJ
+A ideia final é ler esse arquivo e colocar em uma lista todos os seus triângulos, junto com sua textura. Assim, devemos verificar o padrão do arquivo:
+
+1. **Vértices (Vertices):**
+   - As coordenadas dos vértices 3D (pontos) do modelo são listadas no início do arquivo. Cada vértice é definido com a tag "v" seguida das coordenadas \(x, y, z\). Exemplo: `v 1.0 2.0 3.0`.
+
+2. **Normais (Normals):**
+   - Se o modelo incluir informações de normais, elas são listadas com a tag "vn" seguida das coordenadas \(x, y, z\). Exemplo: `vn 0.0 1.0 0.0`.
+
+3. **Coordenadas de Textura (Texture Coordinates):**
+   - Se houver mapeamento de texturas, as coordenadas de textura são listadas com a tag "vt" seguida das coordenadas \(u, v\). Exemplo: `vt 0.5 0.5`.
+
+4. **Faces (Faces):**
+   - As faces, que representam polígonos, são definidas com a tag "f" seguida pelos índices dos vértices, coordenadas de textura e normais. Exemplo: `f 1/1/1 2/2/2 3/3/3`. Isso indica que a face é formada pelos vértices 1, 2 e 3, com as correspondentes coordenadas de textura e normais.
+
 
 ## Otimizações
 Com o algoritmo finalizado, é perceptível o quão lento é com cenários muito complexos. Assim, para termos um tempo razoável para renderizar, vamos atacar na maior lentidão: A checagem se um objeto foi realmente acertado por um raio. Para se ter um exemplo, leva-se 206.791s em 50spp com resolução 1280x720 para o cenário com esferas randômicas(scene 3) em Single-thread. Em paralelo fazemos em 46.492s nas mesmas configurações, agora com AABB e em paralelo fazemos em apenas 13.302s!
@@ -210,13 +272,21 @@ Para agilizar as coisas, podemos usar vários núcleos de nosso processador em p
 - Mais materiais
 - Implementar em CUDA para renderizar em tempo real em GPU
 
-# Referências
-- https://www.scratchapixel.com
-- https://www.azurefromthetrenches.com/introductory-guide-to-aabb-tree-collision-detection/
-- https://graphics.pixar.com/library/PathTracedMovies/paper.pdf
-- https://raytracing.github.io
-- https://www.youtube.com/watch?v=frLwRLS_ZR0
-- https://www.youtube.com/watch?v=EGIwcPA1_34&t=589s
+# Referências e Leituras recomendadas
+
+1. **Ray Tracing in One Weekend.** Disponível em: <https://raytracing.github.io>. Acesso em: [19/12/2023].
+
+2. **Scratchapixel.** Disponível em: <https://www.scratchapixel.com>. Acesso em: [19/12/2023].
+
+3. **Azure from the Trenches.** An Introductory Guide to AABB Tree Collision Detection. Disponível em: <https://www.azurefromthetrenches.com/introductory-guide-to-aabb-tree-collision-detection/>. Acesso em: [19/12/2023].
+
+4. **Pixar.** Path Traced Movies. Disponível em: <https://graphics.pixar.com/library/PathTracedMovies/paper.pdf>. Acesso em: [19/12/2023].
+
+5. **Physically Based Rendering: From Theory to Implementation.** Disponível em: <https://www.pbrt.org>. Acesso em: [19/12/2023]. (Ideal para aprender Computação Gráfica).
+
+6. **YouTube - Walt Disney Animation Studios.** Disney's Practical Guide to Path Tracing. Disponível em: <https://www.youtube.com/watch?v=frLwRLS_ZR0>. Acesso em: [19/12/2023].
+
+7. **YouTube - LGR.** Bryce 3D: Making Surreal Trapper Keeper/DnB Art on Windows 95. Disponível em: <https://www.youtube.com/watch?v=EGIwcPA1_34&t=589s>. Acesso em: [19/12/2023].
 
 
 
