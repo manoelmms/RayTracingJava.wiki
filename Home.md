@@ -126,6 +126,10 @@ $$probabilidade = \mathbf{C} \cdot \Delta \mathbf{L}$$
 
 onde 𝐶 é proporcional à densidade do volume. Ao resolver todas as equações diferenciais, obtemos uma distância, determinada por um número aleatório, onde ocorre a dispersão. Se essa distância estiver fora do volume, então não há "colisão". Para um volume constante, são necessárias apenas a densidade 𝐶 e a fronteira. Outro objeto, como uma esfera, pode ser usado para representar a fronteira.
 
+<p align="center">
+<img width="700" alt="Captura de Tela 2023-12-19 às 11 16 33" src="https://github.com/manoelmms/RayTracingJava/assets/69607669/b2a7c2f6-dc9d-4874-a999-e224525602a3">
+</p>
+
 ## Materiais
 
 ### Emissores de Luz 
