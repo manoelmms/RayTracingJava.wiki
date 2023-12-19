@@ -6,7 +6,7 @@ Desde os anos 80, O Path Tracing é uma técnica bastante conhecida na Computaç
 <img width="700" alt="Captura de Tela 2023-12-18 às 22 18 35" src="https://github.com/manoelmms/RayTracingJava/assets/69607669/8b73edcf-c0f3-4bf2-9e70-3453baf0ceae">
 </p>
 
-Porém, tal técnica se mostrou bastante popular em animações 3D, através da Pixar - pioneira na área e que usaremos um algoritmo otimizado por eles, mas ainda não era possível reproduzir em tempo real. Até a NVIDIA conseguir esse feito com um algoritmo menos custoso, o Ray Tracing, e otimizado para sua arquitetura CUDA.
+Porém, tal técnica se mostrou bastante popular em animações 3D, através da Pixar - pioneira na área e que usaremos um algoritmo otimizado por eles-, mas ainda não era possível reproduzir em tempo real. Até a NVIDIA conseguir esse feito com um algoritmo menos custoso, o Ray Tracing, e otimizado para sua arquitetura CUDA.
 
 <p align="center">
 <img width="700" alt="Captura de Tela 2023-12-18 às 22 18 35" src="https://github.com/manoelmms/RayTracingJava/assets/69607669/a1086e68-b91c-4279-be98-3a53ca578154">
