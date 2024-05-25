@@ -71,7 +71,7 @@ $$P(t) = (Ox + t \cdot Dx, Oy + t \cdot Dy, Oz + t \cdot Dz)$$
 
 Substituindo esta expressão na equação da esfera e resolvendo para $t$, você pode determinar os pontos de interseção, se existirem.
 
-Aqui está um passo a passo simplificado para calcular a interseção de um raio e uma esfera no contexto do path tracing:
+Resumindo em etapas:
 
 1. **Definir o Raio:** Tenha as coordenadas da origem $O$ e da direção normalizada $D$ do raio.
 
@@ -219,7 +219,7 @@ Durante um teste de colisão ou uma operação de Path Tracing, a BVH é percorr
 </p>
 
 ### Parallel Computing e GPU
-Para agilizar as coisas, podemos usar vários núcleos de nosso processador em paralelo ao invés de apenas um núcleo. O modo como fazemos é paralelizar os raios e seus cálculos para cada pixel em uma linha e ordená-las ao montar a imagem, isso deixa o nosso código, em um computador com 8 núcleos, quase 4x mais rápido. Por esse motivo, GPUs são extremamente ágeis em Path Tracing e Ray Tracing do que CPUs, já que seu código pode ser paralelizado muito facilmente.
+Para agilizar as coisas, podemos usar vários núcleos de nosso processador em paralelo ao invés de apenas um núcleo. O modo como fazemos é paralelizar os raios e seus cálculos para cada pixel em uma linha e ordená-las ao montar a imagem, isso deixa o nosso código, em um computador com 8 núcleos, quase 6x mais rápido. Por esse motivo, GPUs são extremamente ágeis em Path Tracing e Ray Tracing do que CPUs, já que seu código pode ser paralelizado muito facilmente.
 
 # Resultados
 
