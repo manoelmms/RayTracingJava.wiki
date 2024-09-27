@@ -87,38 +87,6 @@ Em path tracing, o processo de interseção é repetido várias vezes para simul
 
 Para determinar a interseção de um raio com um quadrilátero ou triângulo no contexto do path tracing, o processo é semelhante ao explicado para esferas, porém é um pouco mais complicado devido as particularidades dessas formas geométricas em $R_3$
 
-#### Interseção com um Quadrilátero (Paralelogramo ou Retângulo):
-
-A equação de um quadrilátero definido por dois vetores, $A$ e $B$, representando dois lados adjacentes, é geralmente expressa como:
-
-
-$$P(u, v) = \text{Origem} + u \cdot A + v \cdot B$$
-
-
-onde $u$ e $v$ são coordenadas baricêntricas no espaço bidimensional.
-
-1. **Definir o Raio:** Tenha as coordenadas da origem $O$ e da direção normalizada $D$ do raio.
-
-2. **Interseção com o Quadrilátero:** Substitua as coordenadas do raio na equação do quadrilátero e resolva para $u$ e $v$. 
-
-3. **Determinar a Interseção:** Se $u$ e $v$ estiverem dentro dos limites do intervalo [0, 1], você encontrou a interseção. Caso contrário, o raio não atinge o quadrilátero.
-
-#### Interseção com um Triângulo:
-
-A equação de um triângulo definido por três vértices $A$, $B$, e $C$ é dada por:
-
-
-$$P(u, v) = (1 - u - v) \cdot A + u \cdot B + v \cdot C$$
-
-
-onde $u$ e $v$ são coordenadas baricêntricas no espaço bidimensional.
-
-1. **Definir o Raio:** Tenha as coordenadas da origem $O$ e da direção normalizada $D$ do raio.
-
-2. **Interseção com o Triângulo:** Substitua as coordenadas do raio na equação do triângulo e resolva para $u$ e $v$.
-
-3. **Determinar a Interseção:** Se $u$ e $v$ estiverem dentro dos limites do intervalo [0, 1] e sua soma não ultrapassar 1, você encontrou a interseção. Caso contrário, o raio não atinge o triângulo.
-
 ### Medium (Fumaça)
 Um efeito legal de se ter é fumaça, para simular tal efeito é simples quando usamos técnicas probabilísticas. À medida que o raio atravessa o volume, ele pode se dispersar em qualquer ponto. Quanto mais denso o volume, maior a probabilidade disso ocorrer. A probabilidade de o raio se dispersar em uma pequena distância Δ𝐿 é dada por:
 
